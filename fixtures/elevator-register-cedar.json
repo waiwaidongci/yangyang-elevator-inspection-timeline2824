@@ -1,0 +1,42 @@
+{
+  "revision": "morning",
+  "source": "cedar-register-031.json",
+  "entries": [
+    {
+      "id": "cedar-current",
+      "building": "Cedar Square 12",
+      "lift": "Lift A",
+      "certificate": "cs-031",
+      "from": "2026-11-10",
+      "until": "2027-07-01",
+      "inspected": "2026-11-09",
+      "status": "passed",
+      "replaces": "cs-022",
+      "authority": "Cedar Quarter inspection register"
+    },
+    {
+      "id": "cedar-prior",
+      "building": "Cedar Square 12",
+      "lift": "Lift A",
+      "certificate": "cs-022",
+      "from": "2026-10-01",
+      "until": "2027-03-01",
+      "inspected": "2026-09-21",
+      "status": "passed",
+      "replaces": null,
+      "authority": "Cedar Quarter inspection register"
+    },
+    {
+      "id": "date-reversed",
+      "building": "Cedar Square 12",
+      "lift": "Lift A",
+      "certificate": "cs-031",
+      "from": "2026-11-10",
+      "until": "2027-07-01",
+      "inspected": "2027-02-01",
+      "status": "passed",
+      "replaces": "cs-022",
+      "authority": "Cedar Quarter inspection register"
+    }
+  ]
+}

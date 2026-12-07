@@ -1,0 +1,250 @@
+[
+  {
+    "action": "stage-inspection-corrections",
+    "data": {
+      "revision": "morning",
+      "source": "cedar-register-031.json",
+      "entries": [
+        {
+          "id": "cedar-current",
+          "building": "Cedar Square 12",
+          "lift": "Lift A",
+          "certificate": "cs-031",
+          "from": "2026-11-10",
+          "until": "2027-07-01",
+          "inspected": "2026-11-09",
+          "status": "passed",
+          "replaces": "cs-022",
+          "authority": "Cedar Quarter inspection register"
+        },
+        {
+          "id": "cedar-prior",
+          "building": "Cedar Square 12",
+          "lift": "Lift A",
+          "certificate": "cs-022",
+          "from": "2026-10-01",
+          "until": "2027-03-01",
+          "inspected": "2026-09-21",
+          "status": "passed",
+          "replaces": null,
+          "authority": "Cedar Quarter inspection register"
+        },
+        {
+          "id": "date-reversed",
+          "building": "Cedar Square 12",
+          "lift": "Lift A",
+          "certificate": "cs-031",
+          "from": "2026-11-10",
+          "until": "2027-07-01",
+          "inspected": "2027-02-01",
+          "status": "passed",
+          "replaces": "cs-022",
+          "authority": "Cedar Quarter inspection register"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 2,
+      "rejected": 1
+    }
+  },
+  {
+    "action": "review-quarantine",
+    "data": {
+      "revision": "morning"
+    },
+    "expect": {
+      "next_after_ordinal": null
+    }
+  },
+  {
+    "action": "publish-inspection-register",
+    "data": {
+      "revision": "morning",
+      "expected_epoch": 0
+    },
+    "expect": {
+      "revision": "morning",
+      "epoch": 1
+    }
+  },
+  {
+    "action": "verify-elevator-certificate",
+    "data": {
+      "building": "Cedar Square 12",
+      "lift": "Lift A",
+      "day": "2026-11-18"
+    },
+    "expect": {
+      "outcome": "verified_certificate",
+      "match_ids": [
+        "cedar-current"
+      ]
+    }
+  },
+  {
+    "action": "issue-inspection-citation",
+    "data": {
+      "building": "Cedar Square 12",
+      "lift": "Lift A",
+      "day": "2026-11-18"
+    },
+    "expect": {
+      "outcome": "verified_certificate",
+      "revision": "morning",
+      "match_ids": [
+        "cedar-current"
+      ]
+    }
+  },
+  {
+    "action": "post-notice",
+    "data": {
+      "notice": "review-window",
+      "target": "cedar-current",
+      "from": "2026-11-18",
+      "effect": "suppress",
+      "reason": "Awaiting the confirmed upstream correction",
+      "expected_notice_epoch": 0
+    },
+    "expect": {
+      "notice_epoch": 1
+    }
+  },
+  {
+    "action": "verify-elevator-certificate",
+    "data": {
+      "building": "Cedar Square 12",
+      "lift": "Lift A",
+      "day": "2026-11-18"
+    },
+    "expect": {
+      "outcome": "held_by_notice",
+      "match_ids": []
+    }
+  },
+  {
+    "action": "close-notice",
+    "data": {
+      "notice": "review-window",
+      "reason": "Correction reviewed",
+      "expected_notice_epoch": 1
+    },
+    "expect": {
+      "notice_epoch": 2
+    }
+  },
+  {
+    "action": "stage-inspection-corrections",
+    "data": {
+      "revision": "afternoon",
+      "parent": "morning",
+      "source": "Correction for cedar-register-031.json",
+      "entries": [
+        {
+          "id": "cedar-current",
+          "building": "Cedar Square 12",
+          "lift": "Lift A",
+          "certificate": "cs-031",
+          "from": "2026-11-10",
+          "until": "2027-07-01",
+          "inspected": "2026-11-09",
+          "status": "restricted",
+          "replaces": "cs-022",
+          "authority": "Cedar Quarter inspection register"
+        }
+      ]
+    },
+    "expect": {
+      "accepted": 1,
+      "rejected": 0
+    }
+  },
+  {
+    "action": "publish-inspection-register",
+    "data": {
+      "revision": "afternoon",
+      "expected_epoch": 0
+    },
+    "error": 409
+  },
+  {
+    "action": "publish-inspection-register",
+    "data": {
+      "revision": "afternoon",
+      "expected_epoch": 1
+    },
+    "expect": {
+      "revision": "afternoon",
+      "epoch": 2
+    }
+  },
+  {
+    "action": "verify-elevator-certificate",
+    "data": {
+      "building": "Cedar Square 12",
+      "lift": "Lift A",
+      "day": "2026-11-18"
+    },
+    "expect": {
+      "outcome": "certificate_restricted",
+      "match_ids": [
+        "cedar-current"
+      ]
+    }
+  },
+  {
+    "action": "show-certificate-timeline",
+    "data": {
+      "revision": "afternoon",
+      "building": "Cedar Square 12",
+      "lift": "Lift A"
+    },
+    "expect": {
+      "intervals": [
+        {
+          "from": "2026-10-01",
+          "until": "2026-11-10",
+          "certificates": [
+            "cs-022"
+          ],
+          "issues": []
+        },
+        {
+          "from": "2026-11-10",
+          "until": "2027-07-01",
+          "certificates": [
+            "cs-031"
+          ],
+          "issues": []
+        }
+      ]
+    }
+  },
+  {
+    "action": "restore-inspection-register",
+    "data": {
+      "revision": "morning",
+      "expected_epoch": 2,
+      "reason": "Restore prior approved release"
+    },
+    "expect": {
+      "epoch": 3
+    }
+  },
+  {
+    "action": "verify-elevator-certificate",
+    "data": {
+      "building": "Cedar Square 12",
+      "lift": "Lift A",
+      "day": "2026-11-18"
+    },
+    "expect": {
+      "outcome": "verified_certificate",
+      "match_ids": [
+        "cedar-current"
+      ],
+      "notice_epoch": 2
+    }
+  }
+]
